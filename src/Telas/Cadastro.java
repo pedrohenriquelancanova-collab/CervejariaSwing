@@ -93,7 +93,6 @@ public class Cadastro extends javax.swing.JPanel {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(27, 157, 0, 0);
         jPanel2.add(jLabel1, gridBagConstraints);
 
@@ -116,6 +115,7 @@ public class Cadastro extends javax.swing.JPanel {
         jTextField7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(196, 122, 32)));
         jTextField7.setCaretColor(new java.awt.Color(245, 166, 35));
         jTextField7.setDisabledTextColor(new java.awt.Color(244, 235, 221));
+        jTextField7.setPreferredSize(new java.awt.Dimension(330, 36));
         jTextField7.setSelectionColor(new java.awt.Color(196, 122, 32));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -131,6 +131,7 @@ public class Cadastro extends javax.swing.JPanel {
         jButton2.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 18)); // NOI18N
         jButton2.setForeground(new java.awt.Color(23, 23, 23));
         jButton2.setText("Entrar");
+        jButton2.setPreferredSize(new java.awt.Dimension(120, 36));
         jButton2.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jButton2MouseClicked(evt);
@@ -139,11 +140,10 @@ public class Cadastro extends javax.swing.JPanel {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 5;
-        gridBagConstraints.gridwidth = 4;
-        gridBagConstraints.ipadx = 293;
-        gridBagConstraints.ipady = 8;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(18, 61, 0, 0);
+        gridBagConstraints.gridwidth = 5;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(18, 61, 0, 45);
         jPanel2.add(jButton2, gridBagConstraints);
 
         jLabel6.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
@@ -153,7 +153,6 @@ public class Cadastro extends javax.swing.JPanel {
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
         gridBagConstraints.gridwidth = 3;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(12, 276, 30, 0);
         jPanel2.add(jLabel6, gridBagConstraints);
 
@@ -165,7 +164,6 @@ public class Cadastro extends javax.swing.JPanel {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 6;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(12, 6, 30, 0);
         jPanel2.add(jButton3, gridBagConstraints);
 
@@ -177,6 +175,7 @@ public class Cadastro extends javax.swing.JPanel {
         jTextField4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(196, 122, 32)));
         jTextField4.setCaretColor(new java.awt.Color(245, 166, 35));
         jTextField4.setDisabledTextColor(new java.awt.Color(244, 235, 221));
+        jTextField4.setPreferredSize(new java.awt.Dimension(330, 36));
         jTextField4.setSelectionColor(new java.awt.Color(196, 122, 32));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -191,11 +190,12 @@ public class Cadastro extends javax.swing.JPanel {
         jTextField6.setBackground(new java.awt.Color(32, 37, 31));
         jTextField6.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
         jTextField6.setForeground(new java.awt.Color(244, 235, 221));
-        jTextField6.setText("    senha:");
+        jTextField6.setText("    Senha:");
         jTextField6.setToolTipText("");
         jTextField6.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(196, 122, 32)));
         jTextField6.setCaretColor(new java.awt.Color(245, 166, 35));
         jTextField6.setDisabledTextColor(new java.awt.Color(244, 235, 221));
+        jTextField6.setPreferredSize(new java.awt.Dimension(330, 36));
         jTextField6.setSelectionColor(new java.awt.Color(196, 122, 32));
         jTextField6.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -212,24 +212,17 @@ public class Cadastro extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(16, 61, 0, 45);
         jPanel2.add(jTextField6, gridBagConstraints);
 
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.ipadx = 55;
-        gridBagConstraints.ipady = 24;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(30, 83, 100, 83);
-        jPanel1.add(jPanel2, gridBagConstraints);
+        jPanel1.add(jPanel2, new java.awt.GridBagConstraints());
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 900, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 600, Short.MAX_VALUE)
         );
     }// </editor-fold>//GEN-END:initComponents
 
