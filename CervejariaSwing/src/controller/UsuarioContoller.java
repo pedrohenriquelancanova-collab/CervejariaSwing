@@ -98,6 +98,35 @@ public class UsuarioContoller {
         }
     }
 
+    public boolean logar(String email, String senha) {
+        String sql = "select 1 from usuario where email = ? and senha = ?";
+
+        try (PreparedStatement stmt = this.conexao.prepareStatement(sql)) {
+            stmt.setString(1, email);
+            stmt.setString(2, senha);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public boolean existe(String email) {
+        String sql = "select 1 from usuario where email = ?";
+
+        try (PreparedStatement stmt = this.conexao.prepareStatement(sql)) {
+            stmt.setString(1, email);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next(); 
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public Usuario procurar(int id) {
         String sql = "select * from login_usuario where id = ?";
 

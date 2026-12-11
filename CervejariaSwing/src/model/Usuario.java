@@ -10,10 +10,10 @@ package model;
  * @author 2025007300
  */
 public class Usuario {
-    int id;
-    String nome;
-    String email;
-    String senha;
+    private int id;
+    private String nome;
+    private String email;
+    private String senha;
 
     public int getId() {
         return id;
@@ -52,8 +52,13 @@ public class Usuario {
 
     public Usuario(String nome, String email, String senha) {
         this.nome = nome;
-        this.senha = senha;
         this.email = email;
+        this.senha = senha;
+    }
+    
+    public Usuario(String email, String senha) {
+        this.email = email;
+        this.senha = senha;
     }
 
     @Override

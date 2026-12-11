@@ -14,7 +14,7 @@ import javax.swing.border.LineBorder;
  * @author 2025007239
  */
 public class Tela_Principal extends javax.swing.JFrame {
-    
+
     static Tela_Principal frame;
     private java.awt.Container painelInicial;
 
@@ -23,11 +23,12 @@ public class Tela_Principal extends javax.swing.JFrame {
      */
     public Tela_Principal() {
         initComponents();
+        frame = this;
         painelInicial = (javax.swing.JPanel) getContentPane();
-        setLocationRelativeTo(null);
         setSize(900, 600);
+        setLocationRelativeTo(null);
     }
-    
+
     public void trocarTela(javax.swing.JPanel tela) {
         setContentPane(tela);
 
@@ -65,6 +66,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(23, 23, 23));
         setFocusTraversalPolicyProvider(true);
+        setPreferredSize(new java.awt.Dimension(900, 600));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         jPanel1.setBackground(new java.awt.Color(23, 23, 23));
@@ -136,7 +138,7 @@ public class Tela_Principal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton1MouseClicked
-      // jButton1.setBorder(BorderFactory.createBevelBorder(0, Color.black, Color.));
+        // jButton1.setBorder(BorderFactory.createBevelBorder(0, Color.black, Color.));
     }//GEN-LAST:event_jButton1MouseClicked
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
