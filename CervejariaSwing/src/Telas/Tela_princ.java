@@ -118,10 +118,12 @@ public class Tela_princ extends javax.swing.JPanel {
         Meu_Perfil.setText("Meu Perfil");
         Meu_Perfil.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(245, 166, 35)));
 
-        Sair.setBackground(new java.awt.Color(23, 23, 23));
+        Sair.setBackground(new java.awt.Color(245, 166, 35));
         Sair.setFont(new java.awt.Font("Dialog", 1, 20)); // NOI18N
+        Sair.setForeground(new java.awt.Color(23, 23, 23));
         Sair.setText("Sair");
-        Sair.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(245, 166, 35)));
+        Sair.setToolTipText("");
+        Sair.setBorder(null);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);

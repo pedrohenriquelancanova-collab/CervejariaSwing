@@ -71,7 +71,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(23, 23, 23));
         jPanel1.setForeground(new java.awt.Color(23, 23, 23));
 
-        jPanel2.setBackground(new java.awt.Color(32, 37, 31));
+        jPanel2.setBackground(new java.awt.Color(23, 23, 23));
         jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(245, 166, 35)));
         jPanel2.setToolTipText("");
 
