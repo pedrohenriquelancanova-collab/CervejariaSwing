@@ -5,7 +5,7 @@
  */
 package Telas;
 import model.Usuario;
-import controller.UsuarioContoller;
+import controller.UsuarioController;
 import javax.swing.JOptionPane;
 
 /**
@@ -19,27 +19,30 @@ public class Cadastro extends javax.swing.JPanel {
      */
     public Cadastro() {
         initComponents();
+        PlaceholderUtil.limparAoSelecionar(textNome, "Nome Completo:");
+        PlaceholderUtil.limparAoSelecionar(textEmail, "E-mail:");
+        PlaceholderUtil.limparAoSelecionar(textSenha, "Senha:");
         setSize(900, 600);
     }
     
     private void cadastro(){
-        String nome = textNome.getText().trim().toLowerCase();
+        String nome = textNome.getText().trim();
         String email = textEmail.getText().trim().toLowerCase();
-        String senha = textSenha.getText().trim().toLowerCase();
+        String senha = textSenha.getText().trim();
         
-        if(nome.isBlank() || email.isBlank() || senha.isBlank()){
+        if(nome.trim().isEmpty() || email.trim().isEmpty() || senha.trim().isEmpty()){
             JOptionPane.showMessageDialog(null, "Por favor, preencha todos os campos!");
             return;
         }
         
         Usuario usuario = new Usuario(nome, email, senha);
-        UsuarioContoller usuarioContoller = new UsuarioContoller();
+        UsuarioController usuarioController = new UsuarioController();
         
-        if(usuarioContoller.existe(email)){
+        if(usuarioController.existe(email)){
             JOptionPane.showMessageDialog(null, "Email já cadastrado!");
             return;
         }
-        usuarioContoller.adicionar(usuario);
+        usuarioController.adicionar(usuario);
         JOptionPane.showMessageDialog(null, "Cadastro concluido com sucesso!");
         Tela_Principal.frame.voltarInicio();
     }
@@ -52,7 +55,6 @@ public class Cadastro extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-        java.awt.GridBagConstraints gridBagConstraints;
 
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -62,7 +64,6 @@ public class Cadastro extends javax.swing.JPanel {
         jTextField2 = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
         jInternalFrame1 = new javax.swing.JInternalFrame();
-        jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
@@ -104,34 +105,19 @@ public class Cadastro extends javax.swing.JPanel {
             .addGap(0, 0, Short.MAX_VALUE)
         );
 
-        jPanel1.setBackground(new java.awt.Color(23, 23, 23));
-        jPanel1.setPreferredSize(new java.awt.Dimension(900, 600));
-        jPanel1.setLayout(new java.awt.GridBagLayout());
+        setBackground(new java.awt.Color(23, 23, 23));
 
         jPanel2.setBackground(new java.awt.Color(23, 23, 23));
-        jPanel2.setLayout(new java.awt.GridBagLayout());
 
         jLabel1.setBackground(new java.awt.Color(23, 23, 23));
         jLabel1.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 36)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(244, 235, 221));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Cadastro");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.insets = new java.awt.Insets(27, 157, 0, 0);
-        jPanel2.add(jLabel1, gridBagConstraints);
 
         jLabel5.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(244, 235, 221));
         jLabel5.setText("Crie sua conta para começar");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 1;
-        gridBagConstraints.gridwidth = 2;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(12, 123, 0, 0);
-        jPanel2.add(jLabel5, gridBagConstraints);
 
         textEmail.setBackground(new java.awt.Color(32, 37, 31));
         textEmail.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
@@ -148,15 +134,6 @@ public class Cadastro extends javax.swing.JPanel {
                 textEmailMouseClicked(evt);
             }
         });
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 3;
-        gridBagConstraints.gridwidth = 5;
-        gridBagConstraints.ipadx = 360;
-        gridBagConstraints.ipady = 12;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(12, 61, 0, 45);
-        jPanel2.add(textEmail, gridBagConstraints);
 
         btCadastro.setBackground(new java.awt.Color(196, 122, 32));
         btCadastro.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 18)); // NOI18N
@@ -173,24 +150,10 @@ public class Cadastro extends javax.swing.JPanel {
                 btCadastroActionPerformed(evt);
             }
         });
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 5;
-        gridBagConstraints.gridwidth = 5;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(18, 61, 0, 45);
-        jPanel2.add(btCadastro, gridBagConstraints);
 
         jLabel6.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(244, 235, 221));
         jLabel6.setText("Já tem uma conta?");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 6;
-        gridBagConstraints.gridwidth = 3;
-        gridBagConstraints.insets = new java.awt.Insets(12, 276, 30, 0);
-        jPanel2.add(jLabel6, gridBagConstraints);
 
         btEntrar.setBackground(new java.awt.Color(23, 23, 23));
         btEntrar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
@@ -202,11 +165,6 @@ public class Cadastro extends javax.swing.JPanel {
                 btEntrarActionPerformed(evt);
             }
         });
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 3;
-        gridBagConstraints.gridy = 6;
-        gridBagConstraints.insets = new java.awt.Insets(12, 6, 30, 0);
-        jPanel2.add(btEntrar, gridBagConstraints);
 
         textNome.setBackground(new java.awt.Color(32, 37, 31));
         textNome.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
@@ -228,15 +186,6 @@ public class Cadastro extends javax.swing.JPanel {
                 textNomeActionPerformed(evt);
             }
         });
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.gridwidth = 5;
-        gridBagConstraints.ipadx = 360;
-        gridBagConstraints.ipady = 12;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(42, 61, 0, 45);
-        jPanel2.add(textNome, gridBagConstraints);
 
         textSenha.setBackground(new java.awt.Color(32, 37, 31));
         textSenha.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
@@ -258,62 +207,106 @@ public class Cadastro extends javax.swing.JPanel {
                 textSenhaActionPerformed(evt);
             }
         });
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 4;
-        gridBagConstraints.gridwidth = 5;
-        gridBagConstraints.ipadx = 360;
-        gridBagConstraints.ipady = 12;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(16, 61, 0, 45);
-        jPanel2.add(textSenha, gridBagConstraints);
 
-        jPanel1.add(jPanel2, new java.awt.GridBagConstraints());
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(157, 157, 157)
+                .addComponent(jLabel1))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(123, 123, 123)
+                .addComponent(jLabel5))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(61, 61, 61)
+                .addComponent(textNome, javax.swing.GroupLayout.PREFERRED_SIZE, 690, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(61, 61, 61)
+                .addComponent(textEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 690, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(61, 61, 61)
+                .addComponent(textSenha, javax.swing.GroupLayout.PREFERRED_SIZE, 690, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(631, 631, 631)
+                .addComponent(btCadastro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(276, 276, 276)
+                .addComponent(jLabel6)
+                .addGap(6, 6, 6)
+                .addComponent(btEntrar))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(27, 27, 27)
+                .addComponent(jLabel1)
+                .addGap(12, 12, 12)
+                .addComponent(jLabel5)
+                .addGap(42, 42, 42)
+                .addComponent(textNome, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(textEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(16, 16, 16)
+                .addComponent(textSenha, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btCadastro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel6)
+                    .addComponent(btEntrar)))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap(52, Short.MAX_VALUE)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(97, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap(84, Short.MAX_VALUE)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(115, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void textSenhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textSenhaActionPerformed
+
+    }//GEN-LAST:event_textSenhaActionPerformed
+
+    private void textSenhaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_textSenhaMouseClicked
+        PlaceholderUtil.limparSePlaceholder(textSenha, "Senha:");
+    }//GEN-LAST:event_textSenhaMouseClicked
+
+    private void textNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textNomeActionPerformed
+
+    }//GEN-LAST:event_textNomeActionPerformed
+
+    private void textNomeMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_textNomeMouseClicked
+        PlaceholderUtil.limparSePlaceholder(textNome, "Nome Completo:");
+    }//GEN-LAST:event_textNomeMouseClicked
+
+    private void btEntrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btEntrarActionPerformed
+        Tela_Principal.frame.trocarTela(new Entrar());
+    }//GEN-LAST:event_btEntrarActionPerformed
+
+    private void btCadastroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btCadastroActionPerformed
+        cadastro();
+
+    }//GEN-LAST:event_btCadastroActionPerformed
 
     private void btCadastroMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btCadastroMouseClicked
         // jButton1.setBorder(BorderFactory.createBevelBorder(0, Color.black, Color.));
     }//GEN-LAST:event_btCadastroMouseClicked
 
-    private void textSenhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textSenhaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_textSenhaActionPerformed
-
-    private void textNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textNomeActionPerformed
-                        // TODO add your handling code here:
-    }//GEN-LAST:event_textNomeActionPerformed
-
-    private void textNomeMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_textNomeMouseClicked
-        textNome.setText("");        // TODO add your handling code here:
-    }//GEN-LAST:event_textNomeMouseClicked
-
     private void textEmailMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_textEmailMouseClicked
-        textEmail.setText("");// TODO add your handling code here:
+        PlaceholderUtil.limparSePlaceholder(textEmail, "E-mail:");
     }//GEN-LAST:event_textEmailMouseClicked
-
-    private void textSenhaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_textSenhaMouseClicked
-        textSenha.setText("");// TODO add your handling code here:
-    }//GEN-LAST:event_textSenhaMouseClicked
-
-    private void btCadastroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btCadastroActionPerformed
-        cadastro();
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btCadastroActionPerformed
-
-    private void btEntrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btEntrarActionPerformed
-        Tela_Principal.frame.trocarTela(new Entrar());        // TODO add your handling code here:
-    }//GEN-LAST:event_btEntrarActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -327,7 +320,6 @@ public class Cadastro extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField2;

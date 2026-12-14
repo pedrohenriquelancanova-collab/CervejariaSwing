@@ -8,16 +8,16 @@ import java.util.LinkedList;
 import model.Usuario;
 import cervejaria.Conexao;
 
-public class UsuarioContoller {
+public class UsuarioController {
 
     private Connection conexao;
 
-    public UsuarioContoller() {
+    public UsuarioController() {
         this.conexao = Conexao.getConexao();
     }
 
     public void adicionar(Usuario u) {
-        String sql = "insert into login_usuario (nome, email, senha) values (?,?,?)";
+        String sql = "insert into usuario (nome, email, senha) values (?,?,?)";
 
         try {
             PreparedStatement stmt = this.conexao.prepareStatement(sql);
@@ -35,7 +35,7 @@ public class UsuarioContoller {
     }
 
     public LinkedList<Usuario> listar() {
-        String sql = "select * from login_usuario";
+        String sql = "select * from usuario";
 
         try {
             LinkedList<Usuario> usuarios = new LinkedList<Usuario>();
@@ -66,7 +66,7 @@ public class UsuarioContoller {
     }
 
     public LinkedList<Usuario> procurar(String nome) {
-        String sql = "select * from login_usuario where nome like ?";
+        String sql = "select * from usuario where nome like ?";
 
         try {
             LinkedList<Usuario> usuarios = new LinkedList<Usuario>();
@@ -98,19 +98,35 @@ public class UsuarioContoller {
         }
     }
 
-    public boolean logar(String email, String senha) {
-        String sql = "select 1 from usuario where email = ? and senha = ?";
+    public Usuario logar(String email, String senha) {
 
-        try (PreparedStatement stmt = this.conexao.prepareStatement(sql)) {
+        String sql = "select * from usuario where email = ? and senha = ?";
+
+        try (PreparedStatement stmt = conexao.prepareStatement(sql)) {
+
             stmt.setString(1, email);
             stmt.setString(2, senha);
 
             try (ResultSet rs = stmt.executeQuery()) {
-                return rs.next();
+
+                if (rs.next()) {
+                    Usuario u = new Usuario(
+                            rs.getString("nome"),
+                            rs.getString("email"),
+                            rs.getString("senha")
+                    );
+
+                    u.setId(rs.getInt("id"));
+
+                    return u;
+                }
             }
+
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Erro ao realizar login.", e);
         }
+
+        return null;
     }
 
     public boolean existe(String email) {
@@ -120,15 +136,16 @@ public class UsuarioContoller {
             stmt.setString(1, email);
 
             try (ResultSet rs = stmt.executeQuery()) {
-                return rs.next(); 
+                return rs.next();
             }
+
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
     }
 
     public Usuario procurar(int id) {
-        String sql = "select * from login_usuario where id = ?";
+        String sql = "select * from usuario where id = ?";
 
         try {
             PreparedStatement stmt = this.conexao.prepareStatement(sql);
@@ -162,7 +179,7 @@ public class UsuarioContoller {
     }
 
     public void alterar(Usuario u) {
-        String sql = "update login_usuario set nome=?, email=?, senha=? where id=?";
+        String sql = "update usuario set nome=?, email=?, senha=? where id=?";
 
         try {
             PreparedStatement stmt = this.conexao.prepareStatement(sql);
@@ -181,7 +198,7 @@ public class UsuarioContoller {
     }
 
     public void remover(Usuario u) {
-        String sql = "delete from login_usuario where id = ?";
+        String sql = "delete from usuario where id = ?";
 
         try {
             PreparedStatement stmt = conexao.prepareStatement(sql);

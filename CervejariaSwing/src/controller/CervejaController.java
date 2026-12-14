@@ -1,4 +1,3 @@
-
 package controller;
 
 import cervejaria.Conexao;
@@ -18,8 +17,8 @@ public class CervejaController {
     }
 
     public void adicionar(Cerveja c) {
-        String sql = "insert into cad_cerveja "
-                + "(id_usuario, nome, tipo, teor_alcoolico, ibu, pais, fabricante, data, local, avaliacao, comentarios) "
+        String sql = "insert into cerveja "
+                + "(idUsuario, nome, tipo, teorAlcoolico, ibu, pais, fabricante, data, local, avaliacao, comentarios) "
                 + "values (?,?,?,?,?,?,?,?,?,?,?)";
 
         try {
@@ -46,7 +45,7 @@ public class CervejaController {
     }
 
     public LinkedList<Cerveja> listar() {
-        String sql = "select * from cad_cerveja";
+        String sql = "select * from cerveja";
 
         try {
             LinkedList<Cerveja> cervejas = new LinkedList<Cerveja>();
@@ -58,7 +57,7 @@ public class CervejaController {
                 Cerveja c = new Cerveja(
                         rs.getString("nome"),
                         rs.getString("tipo"),
-                        rs.getDouble("teor_alcoolico"),
+                        rs.getDouble("teorAlcoolico"),
                         rs.getInt("ibu"),
                         rs.getString("pais"),
                         rs.getString("fabricante"),
@@ -69,7 +68,183 @@ public class CervejaController {
                 );
 
                 c.setId(rs.getInt("id"));
-                c.setIdUsuario(rs.getInt("id_usuario"));
+                c.setIdUsuario(rs.getInt("idUsuario"));
+
+                cervejas.add(c);
+            }
+
+            rs.close();
+            stmt.close();
+
+            return cervejas;
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public LinkedList<Object[]> buscarMediaPorTipo(int idUsuario) {
+
+        String sql = "select tipo, count(*) as quantidade, "
+                + "round(avg(avaliacao), 2) as media "
+                + "from cerveja where idUsuario = ? "
+                + "group by tipo order by media desc";
+
+        LinkedList<Object[]> resultado = new LinkedList<>();
+
+        try {
+            PreparedStatement stmt = conexao.prepareStatement(sql);
+            stmt.setInt(1, idUsuario);
+
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                resultado.add(new Object[]{
+                    rs.getString("tipo"),
+                    rs.getInt("quantidade"),
+                    rs.getDouble("media")
+                });
+            }
+
+            rs.close();
+            stmt.close();
+
+            return resultado;
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public LinkedList<Object[]> buscarRankingFavoritas(int idUsuario) {
+
+        String sql = "select nome, fabricante, tipo, "
+                + "round(avg(avaliacao), 2) as media, count(*) as degustacoes "
+                + "from cerveja where idUsuario = ? "
+                + "group by nome, fabricante, tipo "
+                + "order by media desc, degustacoes desc, nome asc";
+
+        LinkedList<Object[]> resultado = new LinkedList<>();
+
+        try {
+            PreparedStatement stmt = conexao.prepareStatement(sql);
+            stmt.setInt(1, idUsuario);
+
+            ResultSet rs = stmt.executeQuery();
+
+            int posicao = 1;
+
+            while (rs.next()) {
+                resultado.add(new Object[]{
+                    posicao++,
+                    rs.getString("nome"),
+                    rs.getString("fabricante"),
+                    rs.getString("tipo"),
+                    rs.getDouble("media"),
+                    rs.getInt("degustacoes")
+                });
+            }
+
+            rs.close();
+            stmt.close();
+
+            return resultado;
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public LinkedList<Object[]> buscarDegustacoesPorMes(int idUsuario, int mes, int ano) {
+
+        String sql = "SELECT MONTH(data) AS numero_mes, "
+                + "YEAR(data) AS ano, COUNT(*) AS quantidade "
+                + "FROM cerveja WHERE idUsuario = ? ";
+
+        if (mes != 0) {
+            sql += "AND MONTH(data) = ? ";
+        }
+
+        if (ano != 0) {
+            sql += "AND YEAR(data) = ? ";
+        }
+
+        sql += "GROUP BY YEAR(data), MONTH(data) "
+                + "ORDER BY ano DESC, numero_mes DESC";
+
+        LinkedList<Object[]> resultado = new LinkedList<>();
+
+        try {
+            PreparedStatement stmt = conexao.prepareStatement(sql);
+
+            int parametro = 1;
+            stmt.setInt(parametro++, idUsuario);
+
+            if (mes != 0) {
+                stmt.setInt(parametro++, mes);
+            }
+
+            if (ano != 0) {
+                stmt.setInt(parametro++, ano);
+            }
+
+            ResultSet rs = stmt.executeQuery();
+
+            String[] meses = {
+                "Janeiro", "Fevereiro", "Março", "Abril",
+                "Maio", "Junho", "Julho", "Agosto",
+                "Setembro", "Outubro", "Novembro", "Dezembro"
+            };
+
+            while (rs.next()) {
+                resultado.add(new Object[]{
+                    meses[rs.getInt("numero_mes") - 1],
+                    rs.getInt("ano"),
+                    rs.getInt("quantidade")
+                });
+            }
+
+            rs.close();
+            stmt.close();
+
+            return resultado;
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public LinkedList<Cerveja> listarMinhasCervejas(int idUsuario) {
+
+        String sql = "SELECT * FROM cerveja "
+                + "WHERE idUsuario = ? "
+                + "ORDER BY data DESC";
+
+        LinkedList<Cerveja> cervejas = new LinkedList<>();
+
+        try {
+            PreparedStatement stmt = conexao.prepareStatement(sql);
+            stmt.setInt(1, idUsuario);
+
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+
+                Cerveja c = new Cerveja(
+                        rs.getString("nome"),
+                        rs.getString("tipo"),
+                        rs.getDouble("teorAlcoolico"),
+                        rs.getInt("ibu"),
+                        rs.getString("pais"),
+                        rs.getString("fabricante"),
+                        rs.getDate("data"),
+                        rs.getString("local"),
+                        rs.getDouble("avaliacao"),
+                        rs.getString("comentarios")
+                );
+
+                c.setId(rs.getInt("id"));
+                c.setIdUsuario(rs.getInt("idUsuario"));
 
                 cervejas.add(c);
             }
@@ -85,7 +260,7 @@ public class CervejaController {
     }
 
     public LinkedList<Cerveja> procurar(String nome) {
-        String sql = "select * from cad_cerveja where nome like ?";
+        String sql = "select * from cerveja where nome like ?";
 
         try {
             LinkedList<Cerveja> cervejas = new LinkedList<Cerveja>();
@@ -99,7 +274,7 @@ public class CervejaController {
                 Cerveja c = new Cerveja(
                         rs.getString("nome"),
                         rs.getString("tipo"),
-                        rs.getDouble("teor_alcoolico"),
+                        rs.getDouble("teorAlcoolico"),
                         rs.getInt("ibu"),
                         rs.getString("pais"),
                         rs.getString("fabricante"),
@@ -110,7 +285,7 @@ public class CervejaController {
                 );
 
                 c.setId(rs.getInt("id"));
-                c.setIdUsuario(rs.getInt("id_usuario"));
+                c.setIdUsuario(rs.getInt("idUsuario"));
 
                 cervejas.add(c);
             }
@@ -125,8 +300,106 @@ public class CervejaController {
         }
     }
 
+    public Cerveja buscarPorNomeUsuario(int idUsuario, String nome) {
+
+        String sql = "SELECT * FROM cerveja "
+                + "WHERE idUsuario = ? "
+                + "AND LOWER(nome) = LOWER(?) "
+                + "ORDER BY data DESC LIMIT 1";
+
+        try {
+            PreparedStatement stmt = conexao.prepareStatement(sql);
+
+            stmt.setInt(1, idUsuario);
+            stmt.setString(2, nome);
+
+            ResultSet rs = stmt.executeQuery();
+
+            Cerveja cerveja = null;
+
+            if (rs.next()) {
+
+                cerveja = new Cerveja(
+                        rs.getString("nome"),
+                        rs.getString("tipo"),
+                        rs.getDouble("teorAlcoolico"),
+                        rs.getInt("ibu"),
+                        rs.getString("pais"),
+                        rs.getString("fabricante"),
+                        rs.getDate("data"),
+                        rs.getString("local"),
+                        rs.getDouble("avaliacao"),
+                        rs.getString("comentarios")
+                );
+
+                cerveja.setId(rs.getInt("id"));
+                cerveja.setIdUsuario(rs.getInt("idUsuario"));
+            }
+
+            rs.close();
+            stmt.close();
+
+            return cerveja;
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public LinkedList<Cerveja> buscarHistorico(Cerveja cerveja) {
+
+        LinkedList<Cerveja> historico = new LinkedList<>();
+
+        String sql = "SELECT * FROM cerveja "
+                + "WHERE idUsuario = ? "
+                + "AND LOWER(nome) = LOWER(?) "
+                + "AND fabricante <=> ? "
+                + "ORDER BY data DESC, id DESC";
+
+        try {
+
+            PreparedStatement stmt = conexao.prepareStatement(sql);
+
+            stmt.setInt(1, cerveja.getIdUsuario());
+            stmt.setString(2, cerveja.getNome());
+            stmt.setString(3, cerveja.getFabricante());
+
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+
+                Cerveja c = new Cerveja(
+                        rs.getString("nome"),
+                        rs.getString("tipo"),
+                        rs.getDouble("teorAlcoolico"),
+                        rs.getInt("ibu"),
+                        rs.getString("pais"),
+                        rs.getString("fabricante"),
+                        rs.getDate("data"),
+                        rs.getString("local"),
+                        rs.getDouble("avaliacao"),
+                        rs.getString("comentarios")
+                );
+
+                c.setId(rs.getInt("id"));
+                c.setIdUsuario(rs.getInt("idUsuario"));
+
+                historico.add(c);
+            }
+
+            rs.close();
+            stmt.close();
+
+            return historico;
+
+        } catch (SQLException e) {
+
+            throw new RuntimeException(e);
+        }
+    }
+
     public Cerveja procurar(int id) {
-        String sql = "select * from cad_cerveja where id = ?";
+        String sql = "select * from cerveja where id = ?";
 
         try {
             PreparedStatement stmt = this.conexao.prepareStatement(sql);
@@ -138,7 +411,7 @@ public class CervejaController {
                 Cerveja c = new Cerveja(
                         rs.getString("nome"),
                         rs.getString("tipo"),
-                        rs.getDouble("teor_alcoolico"),
+                        rs.getDouble("teorAlcoolico"),
                         rs.getInt("ibu"),
                         rs.getString("pais"),
                         rs.getString("fabricante"),
@@ -149,7 +422,7 @@ public class CervejaController {
                 );
 
                 c.setId(rs.getInt("id"));
-                c.setIdUsuario(rs.getInt("id_usuario"));
+                c.setIdUsuario(rs.getInt("idUsuario"));
 
                 rs.close();
                 stmt.close();
@@ -168,8 +441,8 @@ public class CervejaController {
     }
 
     public void alterar(Cerveja c) {
-        String sql = "update cad_cerveja set "
-                + "nome=?, tipo=?, teor_alcoolico=?, ibu=?, "
+        String sql = "update cerveja set "
+                + "nome=?, tipo=?, teorAlcoolico=?, ibu=?, "
                 + "pais=?, fabricante=?, data=?, "
                 + "local=?, avaliacao=?, comentarios=? where id=?";
 
@@ -197,7 +470,7 @@ public class CervejaController {
     }
 
     public void remover(Cerveja c) {
-        String sql = "delete from cad_cerveja where id = ?";
+        String sql = "delete from cerveja where id = ?";
 
         try {
             PreparedStatement stmt = conexao.prepareStatement(sql);

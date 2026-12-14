@@ -5,6 +5,10 @@
  */
 package Telas;
 
+import model.Usuario;
+import controller.UsuarioController;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author Franciele
@@ -16,6 +20,102 @@ public class Tela_Perfil extends javax.swing.JPanel {
      */
     public Tela_Perfil() {
         initComponents();
+        Sair.addActionListener(e -> Tela_Principal.frame.trocarTela(new Tela_princ()));
+        setSize(900, 600);
+        carregarInformacoes();
+    }
+
+    private void carregarInformacoes() {
+        Usuario usuario = Tela_Principal.usuarioLogado;
+
+        if (usuario != null) {
+            textoNome.setText(usuario.getNome());
+            textoEmail.setText(usuario.getEmail());
+        }
+    }
+
+    private void editarPerfil() {
+
+        Usuario usuario = Tela_Principal.usuarioLogado;
+
+        if (usuario == null) {
+            JOptionPane.showMessageDialog(null, "Nenhum usuário está conectado.");
+            return;
+        }
+
+        String nome = JOptionPane.showInputDialog(null, "Digite seu novo nome:", usuario.getNome());
+
+        if (nome == null) {
+            return;
+        }
+
+        String email = JOptionPane.showInputDialog(null, "Digite seu novo e-mail:", usuario.getEmail());
+
+        if (email == null) {
+            return;
+        }
+
+        nome = nome.trim();
+        email = email.trim();
+
+        if (nome.isEmpty() || email.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Preencha todos os campos.");
+            return;
+        }
+
+        UsuarioController controller = new UsuarioController();
+
+        if (!email.equalsIgnoreCase(usuario.getEmail()) && controller.existe(email)) {
+
+            JOptionPane.showMessageDialog(null, "Este e-mail já está cadastrado.");
+            return;
+        }
+
+        try {
+            usuario.setNome(nome);
+            usuario.setEmail(email);
+            controller.alterar(usuario);
+            Tela_Principal.usuarioLogado = usuario;
+            carregarInformacoes();
+            JOptionPane.showMessageDialog(null, "Perfil atualizado com sucesso!");
+
+        } catch (RuntimeException e) {
+            JOptionPane.showMessageDialog(null, "Erro ao atualizar perfil: " + e.getMessage());
+        }
+    }
+
+    private void alterarSenha() {
+
+        Usuario usuario = Tela_Principal.usuarioLogado;
+
+        if (usuario == null) {
+            JOptionPane.showMessageDialog(null, "Nenhum usuário conectado.");
+            return;
+        }
+
+        javax.swing.JPasswordField campoSenha = new javax.swing.JPasswordField();
+
+        int opcao = JOptionPane.showConfirmDialog(null, campoSenha, "Digite sua nova senha:", JOptionPane.OK_CANCEL_OPTION);
+
+        if (opcao != JOptionPane.OK_OPTION) {
+            return;
+        }
+
+        String novaSenha = new String(campoSenha.getPassword());
+
+        if (novaSenha.trim().isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Digite uma senha válida.");
+            return;
+        }
+
+        try {
+            usuario.setSenha(novaSenha);
+            new UsuarioController().alterar(usuario);
+            JOptionPane.showMessageDialog(null, "Senha alterada com sucesso!");
+
+        } catch (RuntimeException e) {
+            JOptionPane.showMessageDialog(null, "Erro ao alterar senha: " + e.getMessage());
+        }
     }
 
     /**
@@ -27,26 +127,31 @@ public class Tela_Perfil extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
-        Editar_Senha = new javax.swing.JButton();
+        Editar_Perfil = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         Alterara_senha = new javax.swing.JButton();
         Sair = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        textoNome = new javax.swing.JLabel();
+        textoEmail = new javax.swing.JLabel();
 
-        jPanel1.setBackground(new java.awt.Color(23, 23, 23));
+        setBackground(new java.awt.Color(23, 23, 23));
+        setPreferredSize(new java.awt.Dimension(900, 600));
 
         jPanel2.setBackground(new java.awt.Color(23, 23, 23));
         jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(245, 166, 35)));
 
-        Editar_Senha.setBackground(new java.awt.Color(32, 37, 31));
-        Editar_Senha.setFont(new java.awt.Font("Dialog", 1, 20)); // NOI18N
-        Editar_Senha.setText("Editar perfil");
-        Editar_Senha.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(245, 166, 35)));
-        Editar_Senha.addActionListener(new java.awt.event.ActionListener() {
+        Editar_Perfil.setBackground(new java.awt.Color(32, 37, 31));
+        Editar_Perfil.setFont(new java.awt.Font("Dialog", 1, 20)); // NOI18N
+        Editar_Perfil.setForeground(new java.awt.Color(255, 255, 255));
+        Editar_Perfil.setText("Editar perfil");
+        Editar_Perfil.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(245, 166, 35)));
+        Editar_Perfil.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                Editar_SenhaActionPerformed(evt);
+                Editar_PerfilActionPerformed(evt);
             }
         });
 
@@ -58,6 +163,7 @@ public class Tela_Perfil extends javax.swing.JPanel {
 
         Alterara_senha.setBackground(new java.awt.Color(32, 37, 31));
         Alterara_senha.setFont(new java.awt.Font("Dialog", 1, 20)); // NOI18N
+        Alterara_senha.setForeground(new java.awt.Color(255, 255, 255));
         Alterara_senha.setText("Alterar senha");
         Alterara_senha.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(245, 166, 35)));
         Alterara_senha.addActionListener(new java.awt.event.ActionListener() {
@@ -72,18 +178,51 @@ public class Tela_Perfil extends javax.swing.JPanel {
         Sair.setText("Sair");
         Sair.setToolTipText("");
         Sair.setBorder(null);
+        Sair.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SairActionPerformed(evt);
+            }
+        });
 
         jPanel3.setBackground(new java.awt.Color(23, 23, 23));
+
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setText("Nome: ");
+
+        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel3.setText("Email:");
+
+        textoNome.setForeground(new java.awt.Color(255, 255, 255));
+
+        textoEmail.setForeground(new java.awt.Color(255, 255, 255));
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 252, Short.MAX_VALUE)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(textoNome, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(textoEmail, javax.swing.GroupLayout.DEFAULT_SIZE, 185, Short.MAX_VALUE))
+                .addContainerGap())
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 66, Short.MAX_VALUE)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(textoNome))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3)
+                    .addComponent(textoEmail))
+                .addContainerGap(10, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -94,7 +233,7 @@ public class Tela_Perfil extends javax.swing.JPanel {
                 .addContainerGap(53, Short.MAX_VALUE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addComponent(Editar_Senha, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(Editar_Perfil, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(Alterara_senha, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(Sair, javax.swing.GroupLayout.PREFERRED_SIZE, 325, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -114,28 +253,11 @@ public class Tela_Perfil extends javax.swing.JPanel {
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Editar_Senha, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Editar_Perfil, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(Alterara_senha, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(26, 26, 26)
                 .addComponent(Sair, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(64, Short.MAX_VALUE))
-        );
-
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(75, Short.MAX_VALUE)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(74, 74, 74))
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(47, 47, 47)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(126, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -143,35 +265,42 @@ public class Tela_Perfil extends javax.swing.JPanel {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(37, 37, 37)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(39, Short.MAX_VALUE))
+                .addContainerGap(238, Short.MAX_VALUE)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(238, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(41, 41, 41)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(20, Short.MAX_VALUE))
+                .addContainerGap(120, Short.MAX_VALUE)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(121, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void Editar_SenhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Editar_SenhaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_Editar_SenhaActionPerformed
+    private void Editar_PerfilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Editar_PerfilActionPerformed
+            editarPerfil();
+    }//GEN-LAST:event_Editar_PerfilActionPerformed
 
     private void Alterara_senhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Alterara_senhaActionPerformed
-        // TODO add your handling code here:
+            alterarSenha();
     }//GEN-LAST:event_Alterara_senhaActionPerformed
+
+    private void SairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SairActionPerformed
+        Tela_Principal.frame.trocarTela(new Tela_princ());         // TODO add your handling code here:
+    }//GEN-LAST:event_SairActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Alterara_senha;
-    private javax.swing.JButton Editar_Senha;
+    private javax.swing.JButton Editar_Perfil;
     private javax.swing.JButton Sair;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JLabel textoEmail;
+    private javax.swing.JLabel textoNome;
     // End of variables declaration//GEN-END:variables
 }

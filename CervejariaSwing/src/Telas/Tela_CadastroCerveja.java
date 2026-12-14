@@ -5,6 +5,11 @@
  */
 package Telas;
 
+import java.sql.Date;
+import javax.swing.JOptionPane;
+import model.Cerveja;
+import controller.CervejaController;
+
 /**
  *
  * @author Franciele
@@ -16,6 +21,76 @@ public class Tela_CadastroCerveja extends javax.swing.JPanel {
      */
     public Tela_CadastroCerveja() {
         initComponents();
+        PlaceholderUtil.limparAoSelecionar(Nome, "Nome");
+        PlaceholderUtil.limparAoSelecionar(Tipo, "Tipo");
+        PlaceholderUtil.limparAoSelecionar(Teor, "Teor alcolico(%)");
+        PlaceholderUtil.limparAoSelecionar(IBU, "IBU");
+        PlaceholderUtil.limparAoSelecionar(Pais, "País de origem");
+        PlaceholderUtil.limparAoSelecionar(Fabricante, "Fabricante");
+        PlaceholderUtil.limparAoSelecionar(Data, "Data de degustação");
+        PlaceholderUtil.limparAoSelecionar(Local, "Local de degustação");
+        PlaceholderUtil.limparAoSelecionar(Avaliacao, "Avaliação(0 a 10)");
+        PlaceholderUtil.limparAoSelecionar(Comentario, "Comentarios");
+    }
+
+    private void salvar() {
+
+        String nome = Nome.getText();
+        String tipo = Tipo.getText();
+        String teor = Teor.getText();
+        String ibu = IBU.getText();
+        String pais = Pais.getText();
+        String fabricante = Fabricante.getText();
+        String data = Data.getText();
+        String local = Local.getText();
+        String avaliacao = Avaliacao.getText();
+        String comentario = Comentario.getText();
+
+        if (nome.trim().isEmpty() || tipo.trim().isEmpty() || teor.trim().isEmpty()
+                || ibu.trim().isEmpty() || pais.trim().isEmpty() || fabricante.trim().isEmpty()
+                || data.trim().isEmpty() || local.trim().isEmpty()
+                || avaliacao.trim().isEmpty() || comentario.trim().isEmpty()) {
+
+            JOptionPane.showMessageDialog(null, "Preencha todos os campos!");
+            return;
+        }
+
+        try {
+
+            double teorAlcoolico = Double.parseDouble(teor.replace(",", "."));
+            int ibuConvertido = Integer.parseInt(ibu);
+            double avaliacaoConvertido = Double.parseDouble(avaliacao.replace(",", "."));
+            Date dataConvertida = Date.valueOf(data);
+
+            if (avaliacaoConvertido < 0 || avaliacaoConvertido > 10) {
+                JOptionPane.showMessageDialog(null, "A avaliação deve ser de 0 a 10!");
+                return;
+            }
+            if (teorAlcoolico < 0 || ibuConvertido < 0) {
+                JOptionPane.showMessageDialog(null, "Teor alcoólico e IBU não podem ser negativos!");
+                return;
+            }
+
+            Cerveja cerveja = new Cerveja(nome, tipo, teorAlcoolico,
+                    ibuConvertido, pais, fabricante, dataConvertida,
+                    local, avaliacaoConvertido, comentario);
+
+            cerveja.setIdUsuario(Tela_Principal.usuarioLogado.getId());
+
+            CervejaController cervejaController = new CervejaController();
+            cervejaController.adicionar(cerveja);
+
+            JOptionPane.showMessageDialog(null, "Cerveja cadastrada com sucesso!");
+
+        } catch (NumberFormatException e) {
+
+            JOptionPane.showMessageDialog(null, "Informe valores numéricos válidos!");
+
+        } catch (IllegalArgumentException e) {
+
+            JOptionPane.showMessageDialog(null, "Informe uma data válida (AAAA-MM-DD)!");
+
+        }
     }
 
     /**
@@ -29,17 +104,18 @@ public class Tela_CadastroCerveja extends javax.swing.JPanel {
 
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        Tipo_estilo = new javax.swing.JComboBox<>();
         IBU = new javax.swing.JTextField();
         Pais = new javax.swing.JTextField();
-        Fabrincante = new javax.swing.JTextField();
-        textNome3 = new javax.swing.JTextField();
+        Fabricante = new javax.swing.JTextField();
+        Avaliacao = new javax.swing.JTextField();
         Data = new javax.swing.JTextField();
         Teor = new javax.swing.JTextField();
         Local = new javax.swing.JTextField();
-        textNome7 = new javax.swing.JTextField();
+        Comentario = new javax.swing.JTextField();
         Salvar = new javax.swing.JButton();
         sair = new javax.swing.JButton();
+        Tipo = new javax.swing.JTextField();
+        Nome = new javax.swing.JTextField();
 
         setBackground(new java.awt.Color(23, 23, 23));
 
@@ -52,18 +128,9 @@ public class Tela_CadastroCerveja extends javax.swing.JPanel {
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Cadastrar Cerveja");
 
-        Tipo_estilo.setBackground(new java.awt.Color(32, 37, 31));
-        Tipo_estilo.setFont(new java.awt.Font("Dialog", 1, 24)); // NOI18N
-        Tipo_estilo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Tipo/Estilo", "Pilsen", "IPA", "Stout" }));
-        Tipo_estilo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(245, 166, 35)));
-        Tipo_estilo.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                Tipo_estiloActionPerformed(evt);
-            }
-        });
-
         IBU.setBackground(new java.awt.Color(32, 37, 31));
         IBU.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
+        IBU.setForeground(new java.awt.Color(255, 255, 255));
         IBU.setText("    IBU");
         IBU.setToolTipText("");
         IBU.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(196, 122, 32)));
@@ -84,7 +151,8 @@ public class Tela_CadastroCerveja extends javax.swing.JPanel {
 
         Pais.setBackground(new java.awt.Color(32, 37, 31));
         Pais.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
-        Pais.setText("   País de origem");
+        Pais.setForeground(new java.awt.Color(255, 255, 255));
+        Pais.setText("    País de origem");
         Pais.setToolTipText("");
         Pais.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(196, 122, 32)));
         Pais.setCaretColor(new java.awt.Color(245, 166, 35));
@@ -102,49 +170,52 @@ public class Tela_CadastroCerveja extends javax.swing.JPanel {
             }
         });
 
-        Fabrincante.setBackground(new java.awt.Color(32, 37, 31));
-        Fabrincante.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
-        Fabrincante.setText("    Fabricante");
-        Fabrincante.setToolTipText("");
-        Fabrincante.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(196, 122, 32)));
-        Fabrincante.setCaretColor(new java.awt.Color(245, 166, 35));
-        Fabrincante.setDisabledTextColor(new java.awt.Color(244, 235, 221));
-        Fabrincante.setPreferredSize(new java.awt.Dimension(330, 36));
-        Fabrincante.setSelectionColor(new java.awt.Color(196, 122, 32));
-        Fabrincante.addMouseListener(new java.awt.event.MouseAdapter() {
+        Fabricante.setBackground(new java.awt.Color(32, 37, 31));
+        Fabricante.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
+        Fabricante.setForeground(new java.awt.Color(255, 255, 255));
+        Fabricante.setText("    Fabricante");
+        Fabricante.setToolTipText("");
+        Fabricante.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(196, 122, 32)));
+        Fabricante.setCaretColor(new java.awt.Color(245, 166, 35));
+        Fabricante.setDisabledTextColor(new java.awt.Color(244, 235, 221));
+        Fabricante.setPreferredSize(new java.awt.Dimension(330, 36));
+        Fabricante.setSelectionColor(new java.awt.Color(196, 122, 32));
+        Fabricante.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                FabrincanteMouseClicked(evt);
+                FabricanteMouseClicked(evt);
             }
         });
-        Fabrincante.addActionListener(new java.awt.event.ActionListener() {
+        Fabricante.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                FabrincanteActionPerformed(evt);
+                FabricanteActionPerformed(evt);
             }
         });
 
-        textNome3.setBackground(new java.awt.Color(32, 37, 31));
-        textNome3.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
-        textNome3.setText("    Avaliação(0 a 10)");
-        textNome3.setToolTipText("");
-        textNome3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(196, 122, 32)));
-        textNome3.setCaretColor(new java.awt.Color(245, 166, 35));
-        textNome3.setDisabledTextColor(new java.awt.Color(244, 235, 221));
-        textNome3.setPreferredSize(new java.awt.Dimension(330, 36));
-        textNome3.setSelectionColor(new java.awt.Color(196, 122, 32));
-        textNome3.addMouseListener(new java.awt.event.MouseAdapter() {
+        Avaliacao.setBackground(new java.awt.Color(32, 37, 31));
+        Avaliacao.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
+        Avaliacao.setForeground(new java.awt.Color(255, 255, 255));
+        Avaliacao.setText("    Avaliação(0 a 10)");
+        Avaliacao.setToolTipText("");
+        Avaliacao.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(196, 122, 32)));
+        Avaliacao.setCaretColor(new java.awt.Color(245, 166, 35));
+        Avaliacao.setDisabledTextColor(new java.awt.Color(244, 235, 221));
+        Avaliacao.setPreferredSize(new java.awt.Dimension(330, 36));
+        Avaliacao.setSelectionColor(new java.awt.Color(196, 122, 32));
+        Avaliacao.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                textNome3MouseClicked(evt);
+                AvaliacaoMouseClicked(evt);
             }
         });
-        textNome3.addActionListener(new java.awt.event.ActionListener() {
+        Avaliacao.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                textNome3ActionPerformed(evt);
+                AvaliacaoActionPerformed(evt);
             }
         });
 
         Data.setBackground(new java.awt.Color(32, 37, 31));
         Data.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
-        Data.setText("    Data de degustação");
+        Data.setForeground(new java.awt.Color(255, 255, 255));
+        Data.setText("    Data (AAAA-MM-DD)");
         Data.setToolTipText("");
         Data.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(196, 122, 32)));
         Data.setCaretColor(new java.awt.Color(245, 166, 35));
@@ -164,6 +235,7 @@ public class Tela_CadastroCerveja extends javax.swing.JPanel {
 
         Teor.setBackground(new java.awt.Color(32, 37, 31));
         Teor.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
+        Teor.setForeground(new java.awt.Color(255, 255, 255));
         Teor.setText("    Teor alcolico(%)");
         Teor.setToolTipText("");
         Teor.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(196, 122, 32)));
@@ -184,6 +256,7 @@ public class Tela_CadastroCerveja extends javax.swing.JPanel {
 
         Local.setBackground(new java.awt.Color(32, 37, 31));
         Local.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
+        Local.setForeground(new java.awt.Color(255, 255, 255));
         Local.setText("    Local de degustação");
         Local.setToolTipText("");
         Local.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(196, 122, 32)));
@@ -202,23 +275,24 @@ public class Tela_CadastroCerveja extends javax.swing.JPanel {
             }
         });
 
-        textNome7.setBackground(new java.awt.Color(32, 37, 31));
-        textNome7.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
-        textNome7.setText("    Comentarios");
-        textNome7.setToolTipText("");
-        textNome7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(196, 122, 32)));
-        textNome7.setCaretColor(new java.awt.Color(245, 166, 35));
-        textNome7.setDisabledTextColor(new java.awt.Color(244, 235, 221));
-        textNome7.setPreferredSize(new java.awt.Dimension(330, 36));
-        textNome7.setSelectionColor(new java.awt.Color(196, 122, 32));
-        textNome7.addMouseListener(new java.awt.event.MouseAdapter() {
+        Comentario.setBackground(new java.awt.Color(32, 37, 31));
+        Comentario.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
+        Comentario.setForeground(new java.awt.Color(255, 255, 255));
+        Comentario.setText("    Comentarios");
+        Comentario.setToolTipText("");
+        Comentario.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(196, 122, 32)));
+        Comentario.setCaretColor(new java.awt.Color(245, 166, 35));
+        Comentario.setDisabledTextColor(new java.awt.Color(244, 235, 221));
+        Comentario.setPreferredSize(new java.awt.Dimension(330, 36));
+        Comentario.setSelectionColor(new java.awt.Color(196, 122, 32));
+        Comentario.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                textNome7MouseClicked(evt);
+                ComentarioMouseClicked(evt);
             }
         });
-        textNome7.addActionListener(new java.awt.event.ActionListener() {
+        Comentario.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                textNome7ActionPerformed(evt);
+                ComentarioActionPerformed(evt);
             }
         });
 
@@ -227,172 +301,251 @@ public class Tela_CadastroCerveja extends javax.swing.JPanel {
         Salvar.setForeground(new java.awt.Color(23, 23, 23));
         Salvar.setText("Salvar");
         Salvar.setBorder(null);
+        Salvar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SalvarActionPerformed(evt);
+            }
+        });
 
         sair.setBackground(new java.awt.Color(245, 166, 35));
         sair.setFont(new java.awt.Font("Dialog", 1, 20)); // NOI18N
         sair.setForeground(new java.awt.Color(23, 23, 23));
-        sair.setText("Sair");
+        sair.setText("Voltar");
         sair.setBorder(null);
+        sair.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                sairActionPerformed(evt);
+            }
+        });
+
+        Tipo.setBackground(new java.awt.Color(32, 37, 31));
+        Tipo.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
+        Tipo.setForeground(new java.awt.Color(255, 255, 255));
+        Tipo.setText("    Tipo");
+        Tipo.setToolTipText("");
+        Tipo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(196, 122, 32)));
+        Tipo.setCaretColor(new java.awt.Color(245, 166, 35));
+        Tipo.setDisabledTextColor(new java.awt.Color(244, 235, 221));
+        Tipo.setPreferredSize(new java.awt.Dimension(330, 36));
+        Tipo.setSelectionColor(new java.awt.Color(196, 122, 32));
+        Tipo.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                TipoMouseClicked(evt);
+            }
+        });
+        Tipo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                TipoActionPerformed(evt);
+            }
+        });
+
+        Nome.setBackground(new java.awt.Color(32, 37, 31));
+        Nome.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
+        Nome.setForeground(new java.awt.Color(255, 255, 255));
+        Nome.setText("    Nome");
+        Nome.setToolTipText("");
+        Nome.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(196, 122, 32)));
+        Nome.setCaretColor(new java.awt.Color(245, 166, 35));
+        Nome.setDisabledTextColor(new java.awt.Color(244, 235, 221));
+        Nome.setPreferredSize(new java.awt.Dimension(330, 36));
+        Nome.setSelectionColor(new java.awt.Color(196, 122, 32));
+        Nome.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                NomeMouseClicked(evt);
+            }
+        });
+        Nome.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                NomeActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGap(249, 249, 249)
+                .addComponent(jLabel1)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(11, 11, 11)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(115, 115, 115)
+                        .addComponent(sair, javax.swing.GroupLayout.PREFERRED_SIZE, 271, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(Salvar, javax.swing.GroupLayout.PREFERRED_SIZE, 271, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(Teor, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(Tipo_estilo, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(IBU, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(Pais, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(Fabrincante, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(Tipo, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(Nome, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, Short.MAX_VALUE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(Fabricante, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(Data, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(Local, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(textNome3, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(textNome7, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(146, 146, 146)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(sair, javax.swing.GroupLayout.PREFERRED_SIZE, 271, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(Salvar, javax.swing.GroupLayout.PREFERRED_SIZE, 271, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(84, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jLabel1)
-                .addGap(136, 136, 136))
+                            .addComponent(Avaliacao, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(Comentario, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(39, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(23, 23, 23)
+                .addContainerGap()
                 .addComponent(jLabel1)
                 .addGap(18, 18, 18)
-                .addComponent(Tipo_estilo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(Teor, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(IBU, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(Pais, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(Fabrincante, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(Data, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(Local, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(textNome3, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(textNome7, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(Fabricante, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(Data, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(Local, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(Avaliacao, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(Comentario, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(Nome, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(Tipo, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(Teor, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(IBU, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(Pais, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(18, 18, 18)
-                .addComponent(Salvar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(sair, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(Salvar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(sair, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(133, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(80, 80, 80)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(80, Short.MAX_VALUE)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(83, Short.MAX_VALUE))
+                .addContainerGap(52, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(14, 14, 14)
+                .addContainerGap(14, Short.MAX_VALUE)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(23, Short.MAX_VALUE))
+                .addContainerGap(87, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void Tipo_estiloActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Tipo_estiloActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_Tipo_estiloActionPerformed
-
     private void IBUMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_IBUMouseClicked
-        IBU.setText("");        // TODO add your handling code here:
+        PlaceholderUtil.limparSePlaceholder(IBU, "IBU");        
     }//GEN-LAST:event_IBUMouseClicked
 
     private void IBUActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_IBUActionPerformed
-        // TODO add your handling code here:
+        
     }//GEN-LAST:event_IBUActionPerformed
 
     private void PaisMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_PaisMouseClicked
-        // TODO add your handling code here:
+        PlaceholderUtil.limparSePlaceholder(Pais, "País de origem");
     }//GEN-LAST:event_PaisMouseClicked
 
     private void PaisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PaisActionPerformed
-        // TODO add your handling code here:
+        
     }//GEN-LAST:event_PaisActionPerformed
 
-    private void FabrincanteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_FabrincanteMouseClicked
-        // TODO add your handling code here:
-    }//GEN-LAST:event_FabrincanteMouseClicked
+    private void FabricanteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_FabricanteMouseClicked
+        PlaceholderUtil.limparSePlaceholder(Fabricante, "Fabricante");
+    }//GEN-LAST:event_FabricanteMouseClicked
 
-    private void FabrincanteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FabrincanteActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_FabrincanteActionPerformed
+    private void FabricanteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FabricanteActionPerformed
+        
+    }//GEN-LAST:event_FabricanteActionPerformed
 
-    private void textNome3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_textNome3MouseClicked
-        // TODO add your handling code here:
-    }//GEN-LAST:event_textNome3MouseClicked
+    private void AvaliacaoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_AvaliacaoMouseClicked
+        PlaceholderUtil.limparSePlaceholder(Avaliacao, "Avaliação(0 a 10)");
+    }//GEN-LAST:event_AvaliacaoMouseClicked
 
-    private void textNome3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textNome3ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_textNome3ActionPerformed
+    private void AvaliacaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AvaliacaoActionPerformed
+        
+    }//GEN-LAST:event_AvaliacaoActionPerformed
 
     private void DataMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DataMouseClicked
-        // TODO add your handling code here:
+        PlaceholderUtil.limparSePlaceholder(Data, "Data de degustação");
     }//GEN-LAST:event_DataMouseClicked
 
     private void DataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DataActionPerformed
-        // TODO add your handling code here:
+        
     }//GEN-LAST:event_DataActionPerformed
 
     private void TeorMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TeorMouseClicked
-        // TODO add your handling code here:
+        PlaceholderUtil.limparSePlaceholder(Teor, "Teor alcolico(%)");
     }//GEN-LAST:event_TeorMouseClicked
 
     private void TeorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TeorActionPerformed
-        // TODO add your handling code here:
+        
     }//GEN-LAST:event_TeorActionPerformed
 
     private void LocalMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LocalMouseClicked
-        // TODO add your handling code here:
+        PlaceholderUtil.limparSePlaceholder(Local, "Local de degustação");
     }//GEN-LAST:event_LocalMouseClicked
 
     private void LocalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LocalActionPerformed
-        // TODO add your handling code here:
+        
     }//GEN-LAST:event_LocalActionPerformed
 
-    private void textNome7MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_textNome7MouseClicked
-        // TODO add your handling code here:
-    }//GEN-LAST:event_textNome7MouseClicked
+    private void ComentarioMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ComentarioMouseClicked
+        PlaceholderUtil.limparSePlaceholder(Comentario, "Comentarios");
+    }//GEN-LAST:event_ComentarioMouseClicked
 
-    private void textNome7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textNome7ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_textNome7ActionPerformed
+    private void ComentarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ComentarioActionPerformed
+        
+    }//GEN-LAST:event_ComentarioActionPerformed
+
+    private void TipoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TipoMouseClicked
+        PlaceholderUtil.limparSePlaceholder(Tipo, "Tipo");
+    }//GEN-LAST:event_TipoMouseClicked
+
+    private void TipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TipoActionPerformed
+        
+    }//GEN-LAST:event_TipoActionPerformed
+
+    private void NomeMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NomeMouseClicked
+        PlaceholderUtil.limparSePlaceholder(Nome, "Nome");
+    }//GEN-LAST:event_NomeMouseClicked
+
+    private void NomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NomeActionPerformed
+        
+    }//GEN-LAST:event_NomeActionPerformed
+
+    private void SalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SalvarActionPerformed
+        salvar();        
+    }//GEN-LAST:event_SalvarActionPerformed
+
+    private void sairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sairActionPerformed
+        Tela_Principal.frame.trocarTela(new Tela_princ());        
+    }//GEN-LAST:event_sairActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTextField Avaliacao;
+    private javax.swing.JTextField Comentario;
     private javax.swing.JTextField Data;
-    private javax.swing.JTextField Fabrincante;
+    private javax.swing.JTextField Fabricante;
     private javax.swing.JTextField IBU;
     private javax.swing.JTextField Local;
+    private javax.swing.JTextField Nome;
     private javax.swing.JTextField Pais;
     private javax.swing.JButton Salvar;
     private javax.swing.JTextField Teor;
-    private javax.swing.JComboBox<String> Tipo_estilo;
+    private javax.swing.JTextField Tipo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JButton sair;
-    private javax.swing.JTextField textNome3;
-    private javax.swing.JTextField textNome7;
     // End of variables declaration//GEN-END:variables
 }
