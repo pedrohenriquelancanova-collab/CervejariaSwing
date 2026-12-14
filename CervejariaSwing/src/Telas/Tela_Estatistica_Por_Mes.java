@@ -21,7 +21,6 @@ public class Tela_Estatistica_Por_Mes extends javax.swing.JPanel {
     public Tela_Estatistica_Por_Mes() {
         initComponents();
         PlaceholderUtil.limparAoSelecionar(IBU15, "Ano:");
-        btSair.addActionListener(e -> Tela_Principal.frame.trocarTela(new Tela_Estatistica()));
         carregarDegustacoes();
     }
 
