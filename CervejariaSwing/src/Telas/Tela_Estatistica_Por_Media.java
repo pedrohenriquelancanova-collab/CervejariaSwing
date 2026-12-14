@@ -20,7 +20,6 @@ public class Tela_Estatistica_Por_Media extends javax.swing.JPanel {
      */
     public Tela_Estatistica_Por_Media() {
         initComponents();
-        btSair.addActionListener(e -> Tela_Principal.frame.trocarTela(new Tela_Estatistica()));
         carregarMedia();
     }
 
