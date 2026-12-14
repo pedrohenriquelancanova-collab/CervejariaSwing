@@ -20,7 +20,6 @@ public class Tela_Estatistica_Degustacao extends javax.swing.JPanel {
      */
     public Tela_Estatistica_Degustacao() {
         initComponents();
-        Sair.addActionListener(e -> Tela_Principal.frame.trocarTela(new Tela_Estatistica()));
         carregarDegustacoes();
     }
     
