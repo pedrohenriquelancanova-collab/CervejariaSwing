@@ -32,6 +32,9 @@ public class Tela_minhas_Cervejas extends javax.swing.JPanel {
         PlaceholderUtil.limparAoSelecionar(textoBusca, "Busque por tipo, avaliação ou data");
         setSize(900, 600);
         carregarTabela();
+        textAreaHistorico.setLineWrap(true);
+        textAreaHistorico.setWrapStyleWord(true);
+        textAreaHistorico.setEditable(false);
     }
 
     private void carregarTabela() {
@@ -49,8 +52,7 @@ public class Tela_minhas_Cervejas extends javax.swing.JPanel {
 
             preencherTabela(listaCervejas);
 
-            
-            DefaultTableModel modelo = (DefaultTableModel) tabelaHistorico.getModel();
+            DefaultTableModel modelo = (DefaultTableModel) TabelaCervejas.getModel();
 
             modelo.setRowCount(0);
 
@@ -185,12 +187,9 @@ public class Tela_minhas_Cervejas extends javax.swing.JPanel {
     }
 
     private void mostrarHistorico() {
-
         int linha = TabelaCervejas.getSelectedRow();
 
-        DefaultTableModel modelo = (DefaultTableModel) tabelaHistorico.getModel();
-
-        modelo.setRowCount(0);
+        textAreaHistorico.setText("");
 
         if (linha == -1) {
             return;
@@ -208,17 +207,22 @@ public class Tela_minhas_Cervejas extends javax.swing.JPanel {
 
         LinkedList<Cerveja> historico = new CervejaController().buscarHistorico(selecionada);
 
-        for (Cerveja c : historico) {
-
-            modelo.addRow(new Object[]{
-                c.getData(),
-                c.getAvaliacao(),
-                c.getLocal(),
-                c.getComentarios()
-            });
+        if (historico == null || historico.isEmpty()) {
+            textAreaHistorico.setText("Nenhum registro no histórico.");
+            return;
         }
 
-        tabelaHistorico.setRowHeight(25);
+        StringBuilder sb = new StringBuilder();
+        for (Cerveja c : historico) {
+            sb.append("Data: ").append(c.getData()).append("\n");
+            sb.append("Avaliação: ").append(c.getAvaliacao()).append("\n");
+            sb.append("Local: ").append(c.getLocal()).append("\n");
+            sb.append("Comentários: ").append(c.getComentarios()).append("\n");
+            sb.append("----------------------------------------\n");
+        }
+
+        textAreaHistorico.setText(sb.toString());
+
     }
 
     /**
@@ -245,9 +249,8 @@ public class Tela_minhas_Cervejas extends javax.swing.JPanel {
         btEditar = new javax.swing.JButton();
         btExcluir = new javax.swing.JButton();
         btVoltar = new javax.swing.JButton();
-        jPanel4 = new javax.swing.JPanel();
         jScrollPane5 = new javax.swing.JScrollPane();
-        tabelaHistorico = new javax.swing.JTable();
+        textAreaHistorico = new javax.swing.JTextArea();
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -346,6 +349,9 @@ public class Tela_minhas_Cervejas extends javax.swing.JPanel {
         });
         jScrollPane4.setViewportView(TabelaCervejas);
 
+        btEditar.setBackground(new java.awt.Color(245, 166, 35));
+        btEditar.setFont(new java.awt.Font("Dialog", 1, 18)); // NOI18N
+        btEditar.setForeground(new java.awt.Color(23, 23, 23));
         btEditar.setText("Editar");
         btEditar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -353,6 +359,9 @@ public class Tela_minhas_Cervejas extends javax.swing.JPanel {
             }
         });
 
+        btExcluir.setBackground(new java.awt.Color(245, 166, 35));
+        btExcluir.setFont(new java.awt.Font("Dialog", 1, 18)); // NOI18N
+        btExcluir.setForeground(new java.awt.Color(23, 23, 23));
         btExcluir.setText("Excluir");
         btExcluir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -360,6 +369,9 @@ public class Tela_minhas_Cervejas extends javax.swing.JPanel {
             }
         });
 
+        btVoltar.setBackground(new java.awt.Color(245, 166, 35));
+        btVoltar.setFont(new java.awt.Font("Dialog", 1, 18)); // NOI18N
+        btVoltar.setForeground(new java.awt.Color(23, 23, 23));
         btVoltar.setText("Voltar");
         btVoltar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -367,33 +379,34 @@ public class Tela_minhas_Cervejas extends javax.swing.JPanel {
             }
         });
 
+        textAreaHistorico.setBackground(new java.awt.Color(32, 37, 31));
+        textAreaHistorico.setColumns(20);
+        textAreaHistorico.setForeground(new java.awt.Color(255, 255, 255));
+        textAreaHistorico.setRows(5);
+        jScrollPane5.setViewportView(textAreaHistorico);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(16, 16, 16)
-                .addComponent(jLabel1)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(Buscar)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(textoBusca, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(btEditar)
-                        .addGap(43, 43, 43)
-                        .addComponent(btExcluir)
-                        .addGap(53, 53, 53)
-                        .addComponent(btVoltar)))
-                .addGap(153, 153, 153))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 556, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(Buscar)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addComponent(textoBusca, javax.swing.GroupLayout.PREFERRED_SIZE, 489, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel1)
+                            .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 556, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(jPanel1Layout.createSequentialGroup()
+                            .addComponent(btEditar)
+                            .addGap(43, 43, 43)
+                            .addComponent(btExcluir)
+                            .addGap(53, 53, 53)
+                            .addComponent(btVoltar))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 302, Short.MAX_VALUE)
+                .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -401,81 +414,37 @@ public class Tela_minhas_Cervejas extends javax.swing.JPanel {
                 .addGap(29, 29, 29)
                 .addComponent(jLabel1)
                 .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(textoBusca, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Buscar, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 298, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(textoBusca, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                            .addComponent(Buscar, javax.swing.GroupLayout.DEFAULT_SIZE, 32, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 298, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane5))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btEditar)
                     .addComponent(btExcluir)
                     .addComponent(btVoltar))
-                .addContainerGap(70, Short.MAX_VALUE))
-        );
-
-        jPanel4.setBackground(new java.awt.Color(23, 23, 23));
-
-        tabelaHistorico.setBackground(new java.awt.Color(32, 37, 31));
-        tabelaHistorico.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(245, 166, 35)));
-        tabelaHistorico.setForeground(new java.awt.Color(255, 255, 255));
-        tabelaHistorico.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
-            },
-            new String [] {
-                "Data", "Avaliação", "Local", "Comentários"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        jScrollPane5.setViewportView(tabelaHistorico);
-
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jScrollPane5, javax.swing.GroupLayout.PREFERRED_SIZE, 360, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(98, 98, 98))
-        );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane5)
-                .addContainerGap())
+                .addContainerGap(110, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 374, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(54, Short.MAX_VALUE))
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -519,14 +488,13 @@ public class Tela_minhas_Cervejas extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JList<String> jList1;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JScrollPane jScrollPane5;
     private javax.swing.JTable jTable1;
-    private javax.swing.JTable tabelaHistorico;
+    private javax.swing.JTextArea textAreaHistorico;
     private javax.swing.JTextField textoBusca;
     // End of variables declaration//GEN-END:variables
 }

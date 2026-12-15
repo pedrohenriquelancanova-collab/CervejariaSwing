@@ -37,6 +37,15 @@ public class Cerveja {
         this.comentarios = comentarios;
     }
 
+    public Cerveja(Date data, String local, double avaliacao, String comentarios) {
+        this.data = data;
+        this.local = local;
+        this.avaliacao = avaliacao;
+        this.comentarios = comentarios;
+    }
+    
+    
+
     public int getId() {
         return id;
     }

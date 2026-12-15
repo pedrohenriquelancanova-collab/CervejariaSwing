@@ -234,7 +234,7 @@
               <Color blue="dd" green="eb" red="f4" type="rgb"/>
             </Property>
             <Property name="horizontalAlignment" type="int" value="0"/>
-            <Property name="text" type="java.lang.String" value="Entar"/>
+            <Property name="text" type="java.lang.String" value="Entrar"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JLabel" name="jLabel5">
