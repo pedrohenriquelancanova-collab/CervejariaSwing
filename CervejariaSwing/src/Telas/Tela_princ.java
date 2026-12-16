@@ -5,6 +5,12 @@
  */
 package Telas;
 
+import java.awt.Dimension;
+import java.awt.Image;
+import java.net.URL;
+import javax.swing.ImageIcon;
+import javax.swing.SwingConstants;
+
 /**
  *
  * @author Franciele
@@ -16,6 +22,227 @@ public class Tela_princ extends javax.swing.JPanel {
      */
     public Tela_princ() {
         initComponents();
+
+        //Cadastrar Cerveja
+        try {
+            URL caminho = getClass().getResource("/imagens/cerveja_caneca.png");
+
+            if (caminho != null) {
+                ImageIcon iconeOriginal = new ImageIcon(caminho);
+
+                Image imagem = iconeOriginal.getImage().getScaledInstance(
+                        32, 32, Image.SCALE_SMOOTH
+                );
+
+                Cadastrar_Cerveja.setIcon(new ImageIcon(imagem));
+
+            } else {
+                System.out.println("Imagem não encontrada!");
+            }
+
+            Cadastrar_Cerveja.setPreferredSize(new Dimension(150, 90));
+
+            Cadastrar_Cerveja.setText(
+                    "<html><center>Cadastrar<br>Cerveja</center></html>"
+            );
+
+            Cadastrar_Cerveja.setHorizontalTextPosition(SwingConstants.CENTER);
+            Cadastrar_Cerveja.setVerticalTextPosition(SwingConstants.BOTTOM);
+            Cadastrar_Cerveja.setIconTextGap(6);
+
+        } catch (Exception e) {
+            System.out.println("Erro ao configurar botão: " + e.getMessage());
+        }
+
+        //Minhas cervejas
+        try {
+            URL caminho = getClass().getResource("/imagens/lista.png");
+
+            if (caminho != null) {
+                ImageIcon iconeOriginal = new ImageIcon(caminho);
+
+                Image imagem = iconeOriginal.getImage().getScaledInstance(
+                        32, 32, Image.SCALE_SMOOTH
+                );
+
+                Minhas_Cervejas.setIcon(new ImageIcon(imagem));
+
+            } else {
+                System.out.println("Imagem não encontrada!");
+            }
+
+            Minhas_Cervejas.setPreferredSize(new Dimension(150, 90));
+
+            Minhas_Cervejas.setText(
+                    "<html><center>Minhas<br>Cervejas</center></html>"
+            );
+
+            Minhas_Cervejas.setHorizontalTextPosition(SwingConstants.CENTER);
+            Minhas_Cervejas.setVerticalTextPosition(SwingConstants.BOTTOM);
+            Minhas_Cervejas.setIconTextGap(6);
+
+        } catch (Exception e) {
+            System.out.println("Erro ao configurar botão: " + e.getMessage());
+        }
+
+        //Galeria
+        try {
+            URL caminho = getClass().getResource("/imagens/galeria.png");
+
+            if (caminho != null) {
+                ImageIcon iconeOriginal = new ImageIcon(caminho);
+
+                Image imagem = iconeOriginal.getImage().getScaledInstance(
+                        32, 32, Image.SCALE_SMOOTH
+                );
+
+                Galeria_Geral.setIcon(new ImageIcon(imagem));
+
+            } else {
+                System.out.println("Imagem não encontrada!");
+            }
+
+            Galeria_Geral.setPreferredSize(new Dimension(150, 90));
+
+            Galeria_Geral.setText(
+                    "<html><center>Galeria<br>Geral</center></html>"
+            );
+
+            Galeria_Geral.setHorizontalTextPosition(SwingConstants.CENTER);
+            Galeria_Geral.setVerticalTextPosition(SwingConstants.BOTTOM);
+            Galeria_Geral.setIconTextGap(6);
+
+        } catch (Exception e) {
+            System.out.println("Erro ao configurar botão: " + e.getMessage());
+        }
+
+        //Estatísticas
+        try {
+            URL caminho = getClass().getResource("/imagens/estatisticas.png");
+
+            if (caminho != null) {
+                ImageIcon iconeOriginal = new ImageIcon(caminho);
+
+                Image imagem = iconeOriginal.getImage().getScaledInstance(
+                        32, 32, Image.SCALE_SMOOTH
+                );
+
+                Estatísticas.setIcon(new ImageIcon(imagem));
+
+            } else {
+                System.out.println("Imagem não encontrada!");
+            }
+
+            Estatísticas.setPreferredSize(new Dimension(150, 90));
+
+            Estatísticas.setText(
+                    "<html><center>Estatísticas</center></html>"
+            );
+
+            Estatísticas.setHorizontalTextPosition(SwingConstants.CENTER);
+            Estatísticas.setVerticalTextPosition(SwingConstants.BOTTOM);
+            Estatísticas.setIconTextGap(6);
+
+        } catch (Exception e) {
+            System.out.println("Erro ao configurar botão: " + e.getMessage());
+        }
+
+        //Comparação
+        try {
+            URL caminho = getClass().getResource("/imagens/comparacao.png");
+
+            if (caminho != null) {
+                ImageIcon iconeOriginal = new ImageIcon(caminho);
+
+                Image imagem = iconeOriginal.getImage().getScaledInstance(
+                        32, 32, Image.SCALE_SMOOTH
+                );
+
+                Comparação.setIcon(new ImageIcon(imagem));
+
+            } else {
+                System.out.println("Imagem não encontrada!");
+            }
+
+            Comparação.setPreferredSize(new Dimension(150, 90));
+
+            Comparação.setText(
+                    "<html><center>Comparação</center></html>"
+            );
+
+            Comparação.setHorizontalTextPosition(SwingConstants.CENTER);
+            Comparação.setVerticalTextPosition(SwingConstants.BOTTOM);
+            Comparação.setIconTextGap(6);
+
+        } catch (Exception e) {
+            System.out.println("Erro ao configurar botão: " + e.getMessage());
+        }
+
+        //Perfil
+        try {
+            URL caminho = getClass().getResource("/imagens/perfil.png");
+
+            if (caminho != null) {
+                ImageIcon iconeOriginal = new ImageIcon(caminho);
+
+                Image imagem = iconeOriginal.getImage().getScaledInstance(
+                        32, 32, Image.SCALE_SMOOTH
+                );
+
+                Meu_Perfil.setIcon(new ImageIcon(imagem));
+
+            } else {
+                System.out.println("Imagem não encontrada!");
+            }
+
+            Meu_Perfil.setPreferredSize(new Dimension(150, 90));
+
+            Meu_Perfil.setText(
+                    "<html><center>Meu<br>Perfil</center></html>"
+            );
+
+            Meu_Perfil.setHorizontalTextPosition(SwingConstants.CENTER);
+            Meu_Perfil.setVerticalTextPosition(SwingConstants.BOTTOM);
+            Meu_Perfil.setIconTextGap(6);
+
+        } catch (Exception e) {
+            System.out.println("Erro ao configurar botão: " + e.getMessage());
+        }
+        
+        
+        //Sair
+        try {
+            URL caminho = getClass().getResource("/imagens/sair.png");
+
+            if (caminho != null) {
+                ImageIcon iconeOriginal = new ImageIcon(caminho);
+
+                Image imagem = iconeOriginal.getImage().getScaledInstance(
+                        32, 32, Image.SCALE_SMOOTH
+                );
+
+                Sair.setIcon(new ImageIcon(imagem));
+
+            } else {
+                System.out.println("Imagem não encontrada!");
+            }
+
+            Sair.setPreferredSize(new Dimension(270, 40));
+
+            Sair.setText(
+                    "<html><center>Sair</center></html>"
+            );
+
+            Sair.setHorizontalTextPosition(SwingConstants.LEFT);
+            Sair.setVerticalTextPosition(SwingConstants.LEFT);
+            Sair.setIconTextGap(10);
+            
+            
+
+        } catch (Exception e) {
+            System.out.println("Erro ao configurar botão: " + e.getMessage());
+        }
+
     }
 
     /**
@@ -158,28 +385,34 @@ public class Tela_princ extends javax.swing.JPanel {
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap(208, Short.MAX_VALUE)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(146, 146, 146)
+                .addComponent(Sair, javax.swing.GroupLayout.PREFERRED_SIZE, 271, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(119, 119, 119)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                         .addComponent(jLabel1)
                         .addGap(18, 18, 18)
                         .addComponent(jLabel2)
-                        .addGap(172, 172, 172))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addComponent(Sair, javax.swing.GroupLayout.PREFERRED_SIZE, 271, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(200, 200, 200))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 341, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(Meu_Perfil, javax.swing.GroupLayout.PREFERRED_SIZE, 341, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(Comparação, javax.swing.GroupLayout.PREFERRED_SIZE, 341, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(Estatísticas, javax.swing.GroupLayout.PREFERRED_SIZE, 341, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(Galeria_Geral, javax.swing.GroupLayout.PREFERRED_SIZE, 341, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(Minhas_Cervejas, javax.swing.GroupLayout.PREFERRED_SIZE, 341, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(Cadastrar_Cerveja, javax.swing.GroupLayout.PREFERRED_SIZE, 341, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(160, 160, 160))))
+                        .addGap(12, 12, 12))
+                    .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 341, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(Cadastrar_Cerveja, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Estatísticas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(50, 50, 50)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(Comparação, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(Minhas_Cervejas, javax.swing.GroupLayout.Alignment.LEADING))
+                .addGap(50, 50, 50)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(Galeria_Geral, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(Meu_Perfil, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -190,19 +423,17 @@ public class Tela_princ extends javax.swing.JPanel {
                     .addComponent(jLabel1))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel5)
-                .addGap(24, 24, 24)
-                .addComponent(Cadastrar_Cerveja, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(Minhas_Cervejas, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(Galeria_Geral, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(Estatísticas, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(Comparação, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(Meu_Perfil, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(Minhas_Cervejas, javax.swing.GroupLayout.DEFAULT_SIZE, 90, Short.MAX_VALUE)
+                    .addComponent(Cadastrar_Cerveja, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(Galeria_Geral, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(Estatísticas, javax.swing.GroupLayout.DEFAULT_SIZE, 90, Short.MAX_VALUE)
+                    .addComponent(Comparação, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(Meu_Perfil, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(96, 96, 96)
                 .addComponent(Sair, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(21, Short.MAX_VALUE))
         );
@@ -212,9 +443,9 @@ public class Tela_princ extends javax.swing.JPanel {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(95, Short.MAX_VALUE)
+                .addContainerGap(159, Short.MAX_VALUE)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(94, Short.MAX_VALUE))
+                .addContainerGap(159, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -234,7 +465,7 @@ public class Tela_princ extends javax.swing.JPanel {
     }//GEN-LAST:event_EstatísticasActionPerformed
 
     private void Cadastrar_CervejaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Cadastrar_CervejaActionPerformed
-        Tela_Principal.frame.trocarTela(new Tela_CadastroCerveja());        
+        Tela_Principal.frame.trocarTela(new Tela_CadastroCerveja());
     }//GEN-LAST:event_Cadastrar_CervejaActionPerformed
 
     private void Galeria_GeralActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Galeria_GeralActionPerformed
@@ -246,11 +477,11 @@ public class Tela_princ extends javax.swing.JPanel {
     }//GEN-LAST:event_ComparaçãoActionPerformed
 
     private void Meu_PerfilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Meu_PerfilActionPerformed
-        Tela_Principal.frame.trocarTela(new Tela_Perfil());        
+        Tela_Principal.frame.trocarTela(new Tela_Perfil());
     }//GEN-LAST:event_Meu_PerfilActionPerformed
 
     private void SairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SairActionPerformed
-        System.exit(0);        
+        System.exit(0);
     }//GEN-LAST:event_SairActionPerformed
 
 

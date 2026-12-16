@@ -229,7 +229,8 @@ public class Entrar extends javax.swing.JPanel {
     }//GEN-LAST:event_btCadastrarActionPerformed
 
     private void btEntrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btEntrarActionPerformed
-        entrar();
+ //       entrar();
+        Tela_Principal.frame.trocarTela(new Tela_princ());
     }
 
     private void textSenhaActionPerformed(java.awt.event.ActionEvent evt) {
